@@ -1,0 +1,7 @@
+FROM docker.io/library/ubuntu:24.04
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ca-certificates git make perl libdbi-perl libdbd-mysql-perl libdbd-pg-perl \
+ && git clone --depth 1 --branch v25.0 https://github.com/darold/ora2pg.git /tmp/ora2pg \
+ && cd /tmp/ora2pg && perl Makefile.PL </dev/null && make && make install
+WORKDIR /work
+CMD ["sleep","infinity"]
